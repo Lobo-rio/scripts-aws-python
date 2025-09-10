@@ -84,11 +84,8 @@ Este script, cria uma instância EC2 na AWS.
 | Nome           | Descrição                | Exemplo             |
 |----------------|--------------------------|---------------------|
 | AMI            | informe o AMI            | `seu-ami`           |
-|----------------|--------------------------|---------------------|
 | INSTANCE_TYPE  | informe o INSTANCE_TYPE  | `seu-instance-type` |
-|----------------|--------------------------|---------------------|
 | KEY_NAME       | informe o KEY_NAME       | `seu-key-name`      |
-|----------------|--------------------------|---------------------|
 | SUBNET_ID      | informe o SUBNET_ID      | `seu-subnet-id`     |
 
 #### Exemplo de configuração
