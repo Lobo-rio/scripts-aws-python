@@ -74,47 +74,75 @@ Scripts Python prontos para serem executados como funções Lambda na AWS.
 
 ## Scripts e Variáveis de Ambiente
 
-> ⚠️ **Adicione aqui um tópico para cada script do repositório, conforme exemplo abaixo.**
+### craete_instance_ec2.py
 
-### Exemplo: script_s3_upload.py
+#### O que faz?
+Este script, cria uma instância EC2 na AWS.
+
+#### Variáveis de ambiente necessárias
+
+| Nome           | Descrição                | Exemplo             |
+|----------------|--------------------------|---------------------|
+| AMI            | informe o AMI            | `seu-ami`           |
+|----------------|--------------------------|---------------------|
+| INSTANCE_TYPE  | informe o INSTANCE_TYPE  | `seu-instance-type` |
+|----------------|--------------------------|---------------------|
+| KEY_NAME       | informe o KEY_NAME       | `seu-key-name`      |
+|----------------|--------------------------|---------------------|
+| SUBNET_ID      | informe o SUBNET_ID      | `seu-subnet-id`     |
+
+#### Exemplo de configuração
+
+1. No console da Lambda, vá em **Configurações > Variáveis de ambiente**.
+2. Adicione:
+   - `AMI = seu-ami`
+   - `INSTANCE_TYPE = seu-instance-type`
+   - `KEY_NAME = seu-key-name`
+   - `SUBNET_ID = seu-subnet-id`
+
+---
+
+### backup_instance_ec2.py
+
+#### O que faz?
+Este script, tem como objetivo, gerar um backup das instancias EC2.
+
+---
+
+### on_instance_ec2.py and off_instance_ec2.py
+
+#### O que faz?
+Estes scripts, tem como objetivo, ligar ou desligar uma instancia EC2 com horário programado.
+
+---
+
+### reduce_image_size.py
 
 <img src="https://cdn-icons-png.flaticon.com/512/5968/5968705.png" width="60" alt="S3 Icon"/>
 
 #### O que faz?
-Faz upload de arquivos para um bucket S3.
+Este script, tem como objetivo monitorar um bucket S3 origem e assim que é postado uma imagem, o script gera uma copia da imagem com um tamanho menor e salva no bckut s3 destino.
 
 #### Variáveis de ambiente necessárias
 
 | Nome           | Descrição                | Exemplo           |
-|----------------|-------------------------|-------------------|
-| S3_BUCKET_NAME | Nome do bucket de destino| `meu-bucket-s3`   |
+|----------------|--------------------------|-------------------|
+| DEST_BUCKET    | Nome do bucket de destino| `meu-bucket-s3`   |
 
 #### Exemplo de configuração
 
 1. No console da Lambda, vá em **Configurações > Variáveis de ambiente**.
 2. Adicione:
-   - `S3_BUCKET_NAME = meu-bucket-s3`
+   - `DEST_BUCKET = meu-bucket-s3`
 
 ---
 
-### Exemplo: script_dynamodb_query.py
+### backup_table_dynamodb.py
 
 <img src="https://cdn-icons-png.flaticon.com/512/5968/5968706.png" width="60" alt="DynamoDB Icon"/>
 
 #### O que faz?
-Consulta itens em uma tabela DynamoDB.
-
-#### Variáveis de ambiente necessárias
-
-| Nome             | Descrição                  | Exemplo         |
-|------------------|---------------------------|-----------------|
-| DYNAMODB_TABLE   | Nome da tabela DynamoDB   | `minha-tabela`  |
-
-#### Exemplo de configuração
-
-1. No console da Lambda, vá em **Configurações > Variáveis de ambiente**.
-2. Adicione:
-   - `DYNAMODB_TABLE = minha-tabela`
+Este script, tem como objetivo, gerar um backup da tabela do DynamoDB.
 
 ---
 
